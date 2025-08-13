@@ -1,0 +1,32 @@
+name: Workflow
+
+on:
+  push:
+    branches:
+      - main file
+  pull_request:
+    branches:
+      - main file
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      mongoDB:
+        image: mongoDB:latest
+        env:
+          MongoDB_ROOT_PASSWORD: root
+          MongoDB_DATABASE: userCalculation
+        ports:
+            -
+        options: >-
+          --health-cmd "mongoDAdmin ping"
+          --health-interval 10s
+          --health-timeout 5sg
+          --health-retries 3
+
+ 
+
+
